@@ -43,4 +43,20 @@ object LichHenHelper {
             it !in gioDaDat
         }
     }
+    fun locBacSi(
+        ds: List<BacSi>,
+        chuyenKhoa: String
+    ): List<BacSi> {
+
+        val ketQua = if (chuyenKhoa == "Tất cả") {
+            ds
+        } else {
+            ds.filter {
+                it.chuyenKhoa == chuyenKhoa
+            }
+        }
+        return ketQua.sortedBy {
+            it.phiKham
+        }
+    }
 }

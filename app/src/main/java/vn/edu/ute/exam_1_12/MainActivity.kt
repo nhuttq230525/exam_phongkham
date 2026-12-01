@@ -1,20 +1,55 @@
 package vn.edu.ute.exam_1_12
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-
+import androidx.fragment.app.commit
+import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.android.material.appbar.MaterialToolbar
+import vn.edu.ute.exam_1_12.R
 class MainActivity : AppCompatActivity() {
+
+    private lateinit var bottomNav: BottomNavigationView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+        val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
+        bottomNav = findViewById(R.id.bottomNav)
+
+        toolbar.title = "Phòng khám"
+
+        if (savedInstanceState == null) {
+            bottomNav.selectedItemId = R.id.navbacsi
+            moBacSi()
+        }
+        bottomNav.setOnItemSelectedListener { item ->
+
+            when (item.itemId) {
+
+                R.id.navbacsi -> {
+                    moBacSi()
+                    true
+                }
+                R.id.navlichhen -> {
+                    supportFragmentManager.commit {
+                        replace(
+                            R.id.fragmentContainer,
+                            LichHenFragment()
+                        )
+                    }
+                    true
+                }
+                else -> false
+            }
+        }
+    }
+    private fun moBacSi() {
+        supportFragmentManager.commit {
+            replace(
+                R.id.fragmentContainer,
+                BacSiFragment()
+            )
         }
     }
 }
+
